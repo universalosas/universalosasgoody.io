@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osaro Goodness — Full-Stack Web & App Developer</title>
+  <meta name="description" content="Osaro Goodness (Osas Goody) is a full-stack web and app developer who designs and builds fast, polished products.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Osaro Goodness — Full-Stack Web & App Developer">
+  <meta property="og:description" content="Selected work, capabilities and experience.">
+  <meta property="og:image" content="assets/images/osaro.jpg">
+  <script>
+    /* Runs before paint: skip the intro after the first visit, and continue a Work/Faith page transition. */
+    try {
+      if (sessionStorage.getItem('og-seen')) document.documentElement.classList.add('seen');
+      if (sessionStorage.getItem('og-wipe')) { document.documentElement.classList.add('wipe-in'); sessionStorage.removeItem('og-wipe'); }
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0b0c'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23ff5a1f'>OG</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading" data-page="work">
+
+  <!-- Work / Faith page transition -->
+  <div class="page-wipe" aria-hidden="true"><span class="wipe-label">Work</span></div>
+
+  <!-- Intro -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-mark">OG<i>.</i></span>
+      <span class="loader-bar"><span></span></span>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">View</span></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="Back to top">OG<span>.</span></a>
+
+      <nav class="mode-switch" aria-label="Switch between Work and Faith">
+        <span class="mode-thumb" aria-hidden="true"></span>
+        <a href="index.html" class="mode is-current" aria-current="page" data-mode="work"><i class="bi bi-code-slash"></i><span>Work</span></a>
+        <a href="faith.html" class="mode" data-mode="faith"><i class="bi bi-book"></i><span>Faith</span></a>
+      </nav>
+
+      <nav class="nav-links" id="navLinks" aria-label="On this page">
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="nav-cta">Let's talk</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-meta reveal">
+          <span class="status"><span class="dot"></span>Available for new projects</span>
+          <span class="mono">Benin City, Nigeria · Remote worldwide</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="I design and build full-stack products that feel effortless.">
+          <span class="line"><span>I design &amp; build</span></span>
+          <span class="line"><span><em>full-stack</em> products</span></span>
+          <span class="line"><span>that feel effortless.</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-sub reveal">
+            I'm <strong>Osaro Goodness</strong>, a web &amp; app developer. I take products from first sketch to production:
+            interfaces people enjoy, APIs and data models that hold up, and deploys that just work.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#work" class="btn btn-primary magnetic"><span>See my work</span><i class="bi bi-arrow-down-right"></i></a>
+            <a href="#newsletter" class="btn btn-ghost magnetic"><span>Read the newsletter</span></a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal" data-tilt>
+          <div class="hero-photo">
+            <img src="assets/images/osaro.jpg" alt="Portrait of Osaro Goodness" width="900" height="900" fetchpriority="high">
+          </div>
+          <div class="code-chip">
+            <span class="mono-dim">const</span> dev = {<br>
+            &nbsp;&nbsp;name: <span class="str">'Osaro'</span>,<br>
+            &nbsp;&nbsp;stack: <span class="str">'full'</span>,<br>
+            &nbsp;&nbsp;ships: <span class="kw">true</span><br>
+            }
+          </div>
+        </div>
+      </div>
+
+      <a href="#work" class="scroll-hint" aria-label="Scroll to work">
+        <span class="mono">Scroll</span><span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-label="Technologies">
+      <div class="marquee-track">
+        <span>JavaScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>Node.js</span><i>✦</i>
+        <span>REST APIs</span><i>✦</i><span>Databases</span><i>✦</i><span>HTML &amp; CSS</span><i>✦</i><span>Responsive UI</span><i>✦</i>
+        <span>Auth &amp; Security</span><i>✦</i><span>Deployment</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ================= WORK ================= -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow reveal">01 — Selected work</span>
+            <h2 class="section-title reveal">Things I've <em>shipped</em>.</h2>
+          </div>
+          <div class="filters reveal" role="tablist" aria-label="Filter projects">
+            <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button class="filter" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+            <button class="filter" data-filter="ui" role="tab" aria-selected="false">UI</button>
+          </div>
+        </div>
+
+        <div class="projects" id="projects"><!-- rendered from assets/js/data.js --></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / CAPABILITIES ================= -->
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-sticky">
+          <span class="eyebrow reveal">02 — What I do</span>
+          <h2 class="section-title reveal">Front to back,<br><em>idea to launch.</em></h2>
+          <p class="lead reveal">
+            I care about the whole product: how it feels in the hand, how the data flows,
+            and whether it's still easy to change six months from now. I've led dev teams,
+            mentored developers, and built tools real people use every day.
+          </p>
+          <a href="#contact" class="link-arrow reveal">Start a project <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="caps">
+          <article class="cap reveal">
+            <span class="cap-num mono">/01</span>
+            <div class="cap-icon"><i class="bi bi-window-stack"></i></div>
+            <h3>Frontend engineering</h3>
+            <p>Responsive interfaces, component systems, accessibility, motion and performance, tuned for every screen size.</p>
+            <ul class="tags"><li>React</li><li>Next.js</li><li>JavaScript</li><li>CSS</li></ul>
+          </article>
+          <article class="cap reveal">
+            <span class="cap-num mono">/02</span>
+            <div class="cap-icon"><i class="bi bi-hdd-network"></i></div>
+            <h3>Backend &amp; APIs</h3>
+            <p>REST APIs, authentication, validation, business logic and third-party integrations, structured so they scale.</p>
+            <ul class="tags"><li>Node.js</li><li>REST</li><li>Auth</li></ul>
+          </article>
+          <article class="cap reveal">
+            <span class="cap-num mono">/03</span>
+            <div class="cap-icon"><i class="bi bi-database"></i></div>
+            <h3>Data &amp; databases</h3>
+            <p>Schema design, relational models, indexing and query structure, so your data stays clean and fast.</p>
+            <ul class="tags"><li>Schema design</li><li>SQL</li><li>Migrations</li></ul>
+          </article>
+          <article class="cap reveal">
+            <span class="cap-num mono">/04</span>
+            <div class="cap-icon"><i class="bi bi-rocket-takeoff"></i></div>
+            <h3>Ship &amp; scale</h3>
+            <p>Performance checks, SEO basics, secure user flows and deployment, finished to a standard clients can trust.</p>
+            <ul class="tags"><li>Deployment</li><li>Performance</li><li>SEO</li></ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Process -->
+      <div class="wrap process">
+        <div class="process-line" aria-hidden="true"><span id="processFill"></span></div>
+        <ol class="steps">
+          <li class="step reveal"><span class="mono">Step 01</span><h4>Plan the flow</h4><p>User journey, data model, technical boundaries and launch priorities, agreed before a line of code.</p></li>
+          <li class="step reveal"><span class="mono">Step 02</span><h4>Build the interface</h4><p>Responsive pages, reusable components and interaction states, fast on real devices.</p></li>
+          <li class="step reveal"><span class="mono">Step 03</span><h4>Connect the backend</h4><p>APIs, auth, business logic and database operations wired in and tested.</p></li>
+          <li class="step reveal"><span class="mono">Step 04</span><h4>Ship with confidence</h4><p>Performance pass, core-flow testing and deployment, with a clean handover.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section experience" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow reveal">03 — Experience</span>
+            <h2 class="section-title reveal">Where I've <em>built</em>.</h2>
+          </div>
+          <a href="#" class="btn btn-ghost magnetic reveal" id="resumeLink" target="_blank" rel="noopener"><span>View résumé</span><i class="bi bi-arrow-up-right"></i></a>
+        </div>
+        <div class="timeline" id="timeline"><!-- rendered from data.js --></div>
+      </div>
+    </section>
+
+    <!-- ================= BRIDGE TO FAITH ================= -->
+    <section class="bridge">
+      <div class="wrap">
+        <a href="faith.html" class="bridge-card reveal" data-mode="faith" data-cursor="view">
+          <span class="bridge-glow" aria-hidden="true"></span>
+          <span class="eyebrow">Beyond the code</span>
+          <span class="bridge-text">I'm also a Sunday school teacher, and I write <em>a newsletter</em> sharing God's Word.</span>
+          <span class="bridge-cta">Visit the Faith page <i class="bi bi-arrow-right"></i></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CONTACT / FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <span class="eyebrow reveal">04 — Contact</span>
+      <h2 class="footer-title reveal">Got something<br><em>worth building?</em></h2>
+      <a class="footer-email reveal magnetic" id="footerEmail" href="#">
+        <span id="footerEmailText"></span><i class="bi bi-arrow-up-right"></i>
+      </a>
+      <div class="socials reveal" id="socials"></div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Osaro Goodness · Universal Osas Goody</span>
+        <span class="mono" id="clock"></span>
+        <a href="#top" class="link-arrow small">Back to top <i class="bi bi-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbTitle">
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" data-close aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <div class="lightbox-media" id="lbMedia"></div>
+      <div class="lightbox-info" id="lbInfo"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

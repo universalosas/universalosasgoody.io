@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faith — Osaro Goodness</title>
+  <meta name="description" content="Osaro Goodness is a Sunday school teacher sharing God's Word: favourite verses, Bible lessons and a newsletter for everyday faith.">
+  <meta name="theme-color" content="#f4eee3">
+  <meta property="og:title" content="Faith — Osaro Goodness">
+  <meta property="og:description" content="Verses I live by, and a newsletter sharing God's Word.">
+  <meta property="og:image" content="assets/images/osaro.jpg">
+  <script>
+    /* Runs before paint: skip the intro after the first visit, and continue a Work/Faith page transition. */
+    try {
+      if (sessionStorage.getItem('og-seen')) document.documentElement.classList.add('seen');
+      if (sessionStorage.getItem('og-wipe')) { document.documentElement.classList.add('wipe-in'); sessionStorage.removeItem('og-wipe'); }
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f4eee3'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23a25a1c'>OG</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading theme-faith" data-page="faith">
+
+  <!-- Work / Faith page transition -->
+  <div class="page-wipe" aria-hidden="true"><span class="wipe-label">Faith</span></div>
+
+  <!-- Intro -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-mark">OG<i>.</i></span>
+      <span class="loader-bar"><span></span></span>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">View</span></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="Back to top">OG<span>.</span></a>
+
+      <nav class="mode-switch" aria-label="Switch between Work and Faith">
+        <span class="mode-thumb" aria-hidden="true"></span>
+        <a href="index.html" class="mode" data-mode="work"><i class="bi bi-code-slash"></i><span>Work</span></a>
+        <a href="faith.html" class="mode is-current" aria-current="page" data-mode="faith"><i class="bi bi-book"></i><span>Faith</span></a>
+      </nav>
+
+      <nav class="nav-links" id="navLinks" aria-label="On this page">
+        <a href="#verses">Verses</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#newsletter" class="nav-cta">Subscribe</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero hero-faith">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-meta reveal">
+          <span class="status"><i class="bi bi-book"></i>Sunday school teacher</span>
+          <span class="mono">Benin City, Nigeria</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="Teaching the Word, one Sunday at a time.">
+          <span class="line"><span>Teaching the Word,</span></span>
+          <span class="line"><span><em>one Sunday</em></span></span>
+          <span class="line"><span>at a time.</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-sub reveal">
+            Beyond code, I serve as a <strong>Sunday school teacher</strong>. This is the quieter side of my life:
+            lessons from Scripture, reflections, and encouragement for everyday faith.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#newsletter" class="btn btn-primary magnetic"><span>Subscribe to the newsletter</span><i class="bi bi-arrow-down-right"></i></a>
+            <a href="#verses" class="btn btn-ghost magnetic"><span>Verses I live by</span></a>
+          </div>
+        </div>
+
+        <div class="hero-card arch reveal" data-tilt>
+          <div class="hero-photo">
+            <img src="assets/images/osaro.jpg" alt="Portrait of Osaro Goodness" width="900" height="900" fetchpriority="high">
+          </div>
+          <div class="verse-chip">
+            <em>“Here am I. Send me!”</em>
+            <span class="mono">Isaiah 6:8</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#verses" class="scroll-hint" aria-label="Scroll to verses">
+        <span class="mono">Scroll</span><span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ================= VERSES ================= -->
+    <section class="section verses" id="verses">
+      <div class="verses-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <span class="eyebrow reveal">01 — Verses I live by</span>
+        <div class="verse-stage reveal" id="verseStage" aria-roledescription="carousel" aria-label="Favourite Bible verses">
+          <span class="verse-mark" aria-hidden="true">“</span>
+          <div class="verse-slides" id="verseSlides"><!-- rendered from data.js --></div>
+        </div>
+        <div class="verse-nav reveal" id="verseNav" role="tablist" aria-label="Choose a verse"></div>
+      </div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section class="section newsletter" id="newsletter">
+      <div class="wrap">
+        <div class="nl-card reveal">
+          <div class="nl-orb" aria-hidden="true"></div>
+          <div class="nl-left">
+            <span class="eyebrow">02 — Newsletter</span>
+            <h2 class="nl-title"><span id="nlName" data-nl-name>Universal Osas goody</span><br><em>sharing God's Word.</em></h2>
+            <p class="lead">
+              Each issue opens up the Bible: a passage, a simple lesson, and encouragement
+              for everyday faith. Free, and you can unsubscribe anytime.
+            </p>
+
+            <form class="nl-form" id="nlForm" novalidate>
+              <label for="nlEmail" class="sr-only">Email address</label>
+              <div class="nl-field">
+                <i class="bi bi-envelope"></i>
+                <input id="nlEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                <button type="submit" class="btn btn-primary"><span>Subscribe</span><i class="bi bi-arrow-right"></i></button>
+              </div>
+              <p class="nl-msg" id="nlMsg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="nl-right">
+            <div class="nl-issues-head">
+              <span class="mono">Recent issues</span>
+              <a href="#" id="nlArchive" class="link-arrow small" target="_blank" rel="noopener">Archive <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+            <ul class="issues" id="issues"><!-- rendered from data.js --></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CONTACT / FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <span class="eyebrow reveal">03 — Contact</span>
+      <h2 class="footer-title reveal">Let's grow in<br><em>the Word together.</em></h2>
+      <a class="footer-email reveal magnetic" id="footerEmail" href="#">
+        <span id="footerEmailText"></span><i class="bi bi-arrow-up-right"></i>
+      </a>
+      <div class="socials reveal" id="socials"></div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Osaro Goodness · Universal Osas Goody</span>
+        <span class="mono" id="clock"></span>
+        <a href="#top" class="link-arrow small">Back to top <i class="bi bi-arrow-up"></i></a>
+      </div>
+      <p class="scripture-credit">Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

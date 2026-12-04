@@ -1,0 +1,143 @@
+/* =====================================================================
+   SITE CONTENT — edit this file to update the portfolio.
+   No build step needed: save, refresh the browser.
+   ===================================================================== */
+
+window.SITE = {
+
+  /* ---------- Newsletter (Substack) ----------
+     substackUrl: your publication's address, e.g. "https://osarogoody.substack.com"
+       (or your custom domain if you set one up in Substack).
+     When a visitor subscribes, Substack's own subscribe page opens in a new
+     tab with their email already filled in; they confirm with one click and
+     Substack sends the welcome email. The "Archive" link points to your
+     Substack archive automatically.
+     Leave substackUrl empty and the form emails the signup to you instead. */
+  newsletter: {
+    name: "Universal Osas goody",   // keep in step with your publication's name on Substack
+    substackUrl: "https://universalosasgoody.substack.com",
+    fallbackEmail: "universalosasgoody@gmail.com",
+    // "Recent issues" fills itself with your newest Substack posts (new posts
+    // show up within about an hour). Set autoIssues: false to use the list below.
+    autoIssues: true,
+    maxIssues: 3,
+    // Used only if autoIssues is false, or if Substack can't be reached.
+    // Example: { no: "01", date: "4 Dec 2026", title: "Post title", href: "https://universalosasgoody.substack.com/p/..." }
+    issues: []
+  },
+
+  /* ---------- Favourite Bible verses (NIV) ----------
+     Shown in the "Verses I live by" section; they rotate automatically.
+     Add, remove or reorder freely.                                      */
+  verses: [
+    {
+      ref: "Isaiah 6:8",
+      text: "Then I heard the voice of the Lord saying, “Whom shall I send? And who will go for us?” And I said, “Here am I. Send me!”"
+    },
+    {
+      ref: "Genesis 1:26",
+      text: "Then God said, “Let us make mankind in our image, in our likeness, so that they may rule over the fish in the sea and the birds in the sky, over the livestock and all the wild animals, and over all the creatures that move along the ground.”"
+    },
+    {
+      ref: "Habakkuk 3:2",
+      text: "LORD, I have heard of your fame; I stand in awe of your deeds, LORD. Repeat them in our day, in our time make them known; in wrath remember mercy."
+    }
+  ],
+
+  /* ---------- Projects ----------
+     To add a website you built:
+       1. Put the screenshot in  assets/images/projects/
+       2. Copy one block below and change the fields.
+     category: "web" | "mobile" | "ui"   (drives the filter buttons)
+     fit: "contain" for device mockups with transparent backgrounds,
+          "cover" for flat full-bleed screenshots.
+     live / code: optional links, leave "" to hide the button.
+     frame: "browser" shows desktop screenshots inside a browser window
+            (url is the address shown in its bar).
+     gallery: extra screenshots, browsable in the project's pop-up.     */
+  projects: [
+    {
+      title: "PGCC Institute",
+      year: "2026",
+      category: "web",
+      role: "Full-stack · Design, build & deploy",
+      summary: "Learning platform for Pachels Global Computer Centre: public site, admissions, and separate Student, Instructor and Admin portals with video and PDF lessons, assignments, grading, timed CBT exams, auto-issued certificates and a built-in AI tutor.",
+      stack: ["Full-stack", "Role-based auth", "AI tutor", "CBT exams", "Deployed on Render"],
+      image: "assets/images/projects/pgcc-home.jpg",
+      frame: "browser",
+      url: "pgcc-frontend.onrender.com",
+      gallery: [
+        { src: "assets/images/projects/pgcc-home.jpg",     caption: "Home: why PGCC Institute",      url: "pgcc-frontend.onrender.com" },
+        { src: "assets/images/projects/pgcc-login.jpg",    caption: "Role-based login: Student, Instructor, Admin", url: "pgcc-frontend.onrender.com/login.html" },
+        { src: "assets/images/projects/pgcc-ai-tutor.jpg", caption: "AI Tutor public demo",          url: "pgcc-frontend.onrender.com/ai-assistant.html" },
+        { src: "assets/images/projects/pgcc-courses.jpg",  caption: "Course flow: lessons to certificate", url: "pgcc-frontend.onrender.com/courses.html" },
+        { src: "assets/images/projects/pgcc-about.jpg",    caption: "Faculty profiles with ratings", url: "pgcc-frontend.onrender.com/about.html" },
+        { src: "assets/images/projects/pgcc-contact.jpg",  caption: "Contact page and enquiry form",  url: "pgcc-frontend.onrender.com/contact.html" }
+      ],
+      tone: "#123524",
+      live: "https://pgcc-frontend.onrender.com/index.html",
+      code: ""
+    },
+    {
+      title: "Universal Tech Studio",
+      year: "2026",
+      category: "web",
+      role: "Design & front-end · Studio website",
+      summary: "Multi-page site for a software, AI and design studio. Case-study cards for product concepts (the Velocity business dashboard and the Learnwell school portal), expandable service lists, detail pages for software, AI automation and branding, and a dedicated \"For schools\" offer covering school websites, portals and mobile apps.",
+      stack: ["HTML", "CSS", "JavaScript", "Responsive UI", "Motion design", "GitHub Pages"],
+      image: "assets/images/projects/unitech-work.jpg",
+      frame: "browser",
+      url: "universalosas.github.io/unitech.com",
+      gallery: [
+        { src: "assets/images/projects/unitech-work.jpg",              caption: "Our work: Velocity and Learnwell concepts",   url: "universalosas.github.io/unitech.com/work.html" },
+        { src: "assets/images/projects/unitech-schools.jpg",           caption: "For schools: \"Your school. Connected.\"",     url: "universalosas.github.io/unitech.com/schools.html" },
+        { src: "assets/images/projects/unitech-home.jpg",              caption: "Home: the studio's point of view",            url: "universalosas.github.io/unitech.com" },
+        { src: "assets/images/projects/unitech-services-overview.jpg", caption: "What we do: expandable service list",         url: "universalosas.github.io/unitech.com" },
+        { src: "assets/images/projects/unitech-software.jpg",          caption: "Services: software development",              url: "universalosas.github.io/unitech.com/services.html" },
+        { src: "assets/images/projects/unitech-branding.jpg",          caption: "Services: branding and graphic design",       url: "universalosas.github.io/unitech.com/services.html" },
+        { src: "assets/images/projects/unitech-schools-offer.jpg",     caption: "School website, portal and mobile app plans", url: "universalosas.github.io/unitech.com/schools.html" }
+      ],
+      tone: "#2b2438",
+      live: "https://universalosas.github.io/unitech.com/",
+      code: "https://github.com/universalosas/unitech.com"
+    }
+  ],
+
+  /* ---------- Experience ---------- */
+  experience: [
+    {
+      years: "2023 — 2026",
+      org: "UniTech Studio",
+      role: "Lead Programmer & Community President",
+      points: [
+        "Led the programming team across studio builds, from architecture decisions to final code review.",
+        "Mentored developers on JavaScript fundamentals and debugging; reviewed and merged their work.",
+        "Wrote onboarding docs and shaped the studio's long-term technical roadmap."
+      ]
+    },
+    {
+      years: "2024 — 2026",
+      org: "Pachels Computer Centre",
+      role: "Software & Graphic Designer · Computer Supervisor",
+      points: [
+        "Built and maintained internal software tools used day-to-day by the centre.",
+        "Supervised lab operations, hardware and software across all machines.",
+        "Trained learners in practical computing and produced the centre's design materials."
+      ]
+    }
+  ],
+
+  /* ---------- Links ---------- */
+  links: {
+    email: "universalosasgoody@gmail.com",
+    resume: "https://drive.google.com/file/d/1D4IeIuf55kQv3ayTB8Si_qUu9UMHr5Je/view?usp=drive_link",
+    socials: [
+      { label: "GitHub",    icon: "bi-github",    href: "https://github.com/universalosas" },
+      { label: "Substack",  icon: "bi-substack",  href: "https://substack.com/@universalosasgoody" },
+      { label: "X",         icon: "bi-twitter-x", href: "https://x.com/Osarogoody" },
+      { label: "Instagram", icon: "bi-instagram", href: "https://www.instagram.com/osaro_goody" },
+      { label: "Facebook",  icon: "bi-facebook",  href: "https://www.facebook.com/osarogoody1" },
+      { label: "WhatsApp",  icon: "bi-whatsapp",  href: "https://wa.me/2348116396164" }
+    ]
+  }
+};
