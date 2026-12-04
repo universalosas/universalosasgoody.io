@@ -1,0 +1,5 @@
+# Keep these out of GitHub / Render
+old-site-backup.zip
+.claude/
+HANDOFF.md
+DEPLOY-RENDER.md
