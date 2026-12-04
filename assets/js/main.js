@@ -20,6 +20,13 @@
       <img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" ${imgAttrs}>
     </div>`;
 
+  // Phone frame around a mobile screenshot
+  const phoneFrame = (src, alt, cls = '', imgAttrs = '') => `
+    <div class="phone ${cls}">
+      <span class="phone-notch"></span>
+      <img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" ${imgAttrs}>
+    </div>`;
+
   // Projects
   const projectsEl = $('#projects');
   if (projectsEl) (S.projects || []).forEach((p, i) => {
@@ -29,14 +36,17 @@
     el.dataset.index = i;
     const isBrowser = p.frame === 'browser';
     const back = isBrowser && p.gallery && p.gallery[1];
+    const phone = p.mobile && p.mobile[0];
+    const total = (p.gallery ? p.gallery.length : 0) + (p.mobile ? p.mobile.length : 0);
     const media = isBrowser
-      ? (back ? browserFrame(back.src, back.url, back.caption || p.title, 'browser-back') : '') +
+      ? (phone ? phoneFrame(phone.src, `${p.title} on mobile`, 'phone-peek')
+               : back ? browserFrame(back.src, back.url, back.caption || p.title, 'browser-back') : '') +
         browserFrame(p.image, p.url, `${p.title} screenshot`, 'browser-main')
       : `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async" class="${p.fit === 'cover' ? 'cover' : ''}">`;
     el.innerHTML = `
       <div class="project-media${isBrowser ? ' is-browser' : ''}" style="--tone:${esc(p.tone || '')}" data-cursor="view" tabindex="0" role="button" aria-label="Open ${esc(p.title)}">
         <span class="project-year">${esc(p.year)}</span>
-        ${isBrowser && p.gallery ? `<span class="project-count"><i class="bi bi-images"></i> ${p.gallery.length} screens</span>` : ''}
+        ${isBrowser && total ? `<span class="project-count"><i class="bi bi-images"></i> ${total} screens${p.mobile ? ' · <i class="bi bi-phone"></i> mobile' : ''}</span>` : ''}
         ${media}
         <span class="curtain"></span>
       </div>
@@ -389,6 +399,45 @@
     $$('.lb-thumb', lbMedia).forEach((b, n) => b.classList.toggle('is-active', n === shot));
   }
 
+  // Gallery in the pop-up. view is 'desktop' (browser frame) or 'mobile' (phone frame).
+  function renderGallery(p, view) {
+    const isMobile = view === 'mobile';
+    gallery = isMobile ? p.mobile : p.gallery;
+    const hasBoth = p.gallery && p.gallery.length && p.mobile && p.mobile.length;
+    const first = gallery[0];
+    const frame = isMobile
+      ? phoneFrame(first.src, first.caption, 'lb-phone', 'id="lbImg"')
+      : p.frame === 'browser'
+        ? browserFrame(first.src, first.url, first.caption, 'lb-browser', 'id="lbImg"')
+        : `<img id="lbImg" src="${esc(first.src)}" alt="">`;
+    lbMedia.classList.add('has-gallery');
+    lbMedia.classList.toggle('is-mobile', isMobile);
+    lbMedia.innerHTML = `
+      <div class="lb-gallery">
+        ${hasBoth ? `
+        <div class="lb-views" role="tablist" aria-label="Screen size">
+          <button role="tab" data-view="desktop" aria-selected="${!isMobile}" class="${isMobile ? '' : 'is-active'}"><i class="bi bi-laptop"></i> Desktop <span>${p.gallery.length}</span></button>
+          <button role="tab" data-view="mobile" aria-selected="${isMobile}" class="${isMobile ? 'is-active' : ''}"><i class="bi bi-phone"></i> Mobile <span>${p.mobile.length}</span></button>
+        </div>` : ''}
+        ${frame}
+        <div class="lb-row">
+          <button class="lb-arrow" data-step="-1" aria-label="Previous screen"><i class="bi bi-arrow-left"></i></button>
+          <p class="lb-caption" id="lbCaption" aria-live="polite"></p>
+          <button class="lb-arrow" data-step="1" aria-label="Next screen"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="lb-thumbs">${gallery.map((g, k) => `<button class="lb-thumb" data-k="${k}" aria-label="${esc(g.caption)}"><img src="${esc(g.src)}" alt="" loading="lazy"></button>`).join('')}</div>
+      </div>`;
+    $$('.lb-thumb', lbMedia).forEach((b) => b.addEventListener('click', () => showShot(+b.dataset.k)));
+    $$('.lb-arrow', lbMedia).forEach((b) => b.addEventListener('click', () => showShot(shot + +b.dataset.step)));
+    $$('.lb-views button', lbMedia).forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.view === view) return;
+      renderGallery(p, b.dataset.view);
+      const tab = $(`.lb-views [data-view="${b.dataset.view}"]`, lbMedia);
+      if (tab) tab.focus();
+    }));
+    showShot(0);
+  }
+
   function openProject(i) {
     const p = S.projects[i];
     if (!p) return;
@@ -396,21 +445,9 @@
     lbMedia.style.setProperty('--tone', p.tone || '');
     gallery = null;
     if (p.gallery && p.gallery.length) {
-      gallery = p.gallery;
-      lbMedia.classList.add('has-gallery');
-      lbMedia.innerHTML = `
-        <div class="lb-gallery">
-          ${p.frame === 'browser' ? browserFrame(gallery[0].src, gallery[0].url, gallery[0].caption, 'lb-browser', 'id="lbImg"') : `<img id="lbImg" src="${esc(gallery[0].src)}" alt="">`}
-          <div class="lb-row">
-            <button class="lb-arrow" data-step="-1" aria-label="Previous screen"><i class="bi bi-arrow-left"></i></button>
-            <p class="lb-caption" id="lbCaption" aria-live="polite"></p>
-            <button class="lb-arrow" data-step="1" aria-label="Next screen"><i class="bi bi-arrow-right"></i></button>
-          </div>
-          <div class="lb-thumbs">${gallery.map((g, k) => `<button class="lb-thumb" data-k="${k}" aria-label="${esc(g.caption)}"><img src="${esc(g.src)}" alt="" loading="lazy"></button>`).join('')}</div>
-        </div>`;
-      $$('.lb-thumb', lbMedia).forEach((b) => b.addEventListener('click', () => showShot(+b.dataset.k)));
-      $$('.lb-arrow', lbMedia).forEach((b) => b.addEventListener('click', () => showShot(shot + +b.dataset.step)));
-      showShot(0);
+      renderGallery(p, 'desktop');
+    } else if (p.mobile && p.mobile.length) {
+      renderGallery(p, 'mobile');
     } else {
       lbMedia.classList.remove('has-gallery');
       lbMedia.innerHTML = `<img src="${esc(p.image)}" alt="${esc(p.title)} full screenshot" class="${p.fit === 'cover' ? 'cover' : ''}">`;

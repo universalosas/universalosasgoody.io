@@ -54,7 +54,9 @@ window.SITE = {
      live / code: optional links, leave "" to hide the button.
      frame: "browser" shows desktop screenshots inside a browser window
             (url is the address shown in its bar).
-     gallery: extra screenshots, browsable in the project's pop-up.     */
+     gallery: extra screenshots, browsable in the project's pop-up.
+     mobile: optional phone screenshots (portrait). Adds a phone on the card
+            and a Desktop / Mobile switch in the pop-up.                  */
   projects: [
     {
       title: "PGCC Institute",
@@ -73,6 +75,15 @@ window.SITE = {
         { src: "assets/images/projects/pgcc-courses.jpg",  caption: "Course flow: lessons to certificate", url: "pgcc-frontend.onrender.com/courses.html" },
         { src: "assets/images/projects/pgcc-about.jpg",    caption: "Faculty profiles with ratings", url: "pgcc-frontend.onrender.com/about.html" },
         { src: "assets/images/projects/pgcc-contact.jpg",  caption: "Contact page and enquiry form",  url: "pgcc-frontend.onrender.com/contact.html" }
+      ],
+      // Phone screenshots: shown in a phone frame on the card and under "Mobile" in the pop-up
+      mobile: [
+        { src: "assets/images/projects/pgcc-m-home.jpg",     caption: "Home on mobile: key numbers at a glance" },
+        { src: "assets/images/projects/pgcc-m-login.jpg",    caption: "One login for Student, Instructor and Admin" },
+        { src: "assets/images/projects/pgcc-m-ai-tutor.jpg", caption: "AI Tutor chat, built for small screens" },
+        { src: "assets/images/projects/pgcc-m-tutor.jpg",    caption: "Instructor dashboard with one-tap attendance" },
+        { src: "assets/images/projects/pgcc-m-courses.jpg",  caption: "Admin: manage online and physical courses" },
+        { src: "assets/images/projects/pgcc-m-admin.jpg",    caption: "Admin portal menu: students, tutors, admissions" }
       ],
       tone: "#123524",
       live: "https://pgcc-frontend.onrender.com/index.html",
