@@ -36,18 +36,17 @@
     el.dataset.index = i;
     const isBrowser = p.frame === 'browser';
     const back = isBrowser && p.gallery && p.gallery[1];
-    const phone = p.mobile && p.mobile[0];
     const total = (p.gallery ? p.gallery.length : 0) + (p.mobile ? p.mobile.length : 0);
     const media = isBrowser
-      ? (phone ? phoneFrame(phone.src, `${p.title} on mobile`, 'phone-peek')
-               : back ? browserFrame(back.src, back.url, back.caption || p.title, 'browser-back') : '') +
+      ? (back ? browserFrame(back.src, back.url, back.caption || p.title, 'browser-back') : '') +
         browserFrame(p.image, p.url, `${p.title} screenshot`, 'browser-main')
       : `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async" class="${p.fit === 'cover' ? 'cover' : ''}">`;
     el.innerHTML = `
       <div class="project-media${isBrowser ? ' is-browser' : ''}" style="--tone:${esc(p.tone || '')}" data-cursor="view" tabindex="0" role="button" aria-label="Open ${esc(p.title)}">
         <span class="project-year">${esc(p.year)}</span>
-        ${isBrowser && total ? `<span class="project-count"><i class="bi bi-images"></i> ${total} screens${p.mobile ? ' · <i class="bi bi-phone"></i> mobile' : ''}</span>` : ''}
+        ${isBrowser && total ? `<span class="project-count"><i class="bi bi-images"></i> ${total} screens</span>` : ''}
         ${media}
+        ${p.mobile && p.mobile.length ? `<button type="button" class="project-mobile" data-open-view="mobile" aria-label="See ${esc(p.title)} on mobile"><i class="bi bi-phone"></i><span>Mobile view</span><i class="bi bi-arrow-right"></i></button>` : ''}
         <span class="curtain"></span>
       </div>
       <div class="project-body">
@@ -438,13 +437,15 @@
     showShot(0);
   }
 
-  function openProject(i) {
+  function openProject(i, view) {
     const p = S.projects[i];
     if (!p) return;
     lastFocus = document.activeElement;
     lbMedia.style.setProperty('--tone', p.tone || '');
     gallery = null;
-    if (p.gallery && p.gallery.length) {
+    if (view === 'mobile' && p.mobile && p.mobile.length) {
+      renderGallery(p, 'mobile');
+    } else if (p.gallery && p.gallery.length) {
       renderGallery(p, 'desktop');
     } else if (p.mobile && p.mobile.length) {
       renderGallery(p, 'mobile');
@@ -477,8 +478,16 @@
   }
   $$('.project-media').forEach((m) => {
     const i = +m.closest('.project').dataset.index;
-    m.addEventListener('click', () => openProject(i));
-    m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(i); } });
+    m.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-view]');
+      openProject(i, btn ? btn.dataset.openView : 'desktop');
+    });
+    m.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      const btn = e.target.closest('[data-open-view]');
+      openProject(i, btn ? btn.dataset.openView : 'desktop');
+    });
   });
   if (lb) $$('[data-close]', lb).forEach((el) => el.addEventListener('click', closeProject));
   document.addEventListener('keydown', (e) => {
