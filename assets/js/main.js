@@ -337,12 +337,10 @@
     pill.style.width = btn.offsetWidth + 'px';
     pill.style.transform = `translateX(${btn.offsetLeft}px)`;
   };
-  // A project left alone on the last row spans the full width
+  // Every project gets its own full-width row
   const layoutRows = () => {
     const visible = $$('.project:not(.is-hidden)');
-    visible.forEach((c) => c.classList.remove('is-wide'));
-    const rest = visible.filter((c) => !c.classList.contains('is-feature'));
-    if (rest.length % 2 === 1) rest[rest.length - 1].classList.add('is-wide');
+    visible.forEach((c) => c.classList.toggle('is-wide', !c.classList.contains('is-feature')));
   };
   layoutRows();
 
