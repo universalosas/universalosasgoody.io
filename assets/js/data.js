@@ -54,6 +54,8 @@ window.SITE = {
      live / code: optional links, leave "" to hide the button.
      frame: "browser" shows desktop screenshots inside a browser window
             (url is the address shown in its bar).
+     frame: "phone" is for mobile apps: the card shows up to three phones
+            from the mobile list.
      gallery: extra screenshots, browsable in the project's pop-up.
      mobile: optional phone screenshots (portrait). Adds a phone on the card
             and a Desktop / Mobile switch in the pop-up.                  */
@@ -111,6 +113,23 @@ window.SITE = {
       tone: "#2b2438",
       live: "https://universalosas.github.io/unitech.com/",
       code: "https://github.com/universalosas/unitech.com"
+    },
+    {
+      title: "Acing",
+      year: "2026",
+      category: "mobile",
+      role: "Mobile app · Exam preparation",
+      summary: "Exam-prep app for students preparing for JAMB, WAEC and NECO. A short onboarding asks which exam you're writing, your course and four subjects, then shapes a personalised study plan. Students can switch exams anytime from Home.",
+      stack: ["Mobile app", "JAMB", "WAEC", "NECO", "Personalised study plans"],
+      image: "assets/images/projects/acing-exam.jpg",
+      frame: "phone",
+      // More screens go here as they come in (same 540 × 975 phone size)
+      mobile: [
+        { src: "assets/images/projects/acing-exam.jpg", caption: "Onboarding: choose JAMB, WAEC or NECO" }
+      ],
+      tone: "#13285e",
+      live: "",
+      code: ""
     }
   ],
 

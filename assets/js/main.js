@@ -35,18 +35,22 @@
     el.dataset.category = p.category || 'web';
     el.dataset.index = i;
     const isBrowser = p.frame === 'browser';
+    const isPhone = p.frame === 'phone' && p.mobile && p.mobile.length;
     const back = isBrowser && p.gallery && p.gallery[1];
     const total = (p.gallery ? p.gallery.length : 0) + (p.mobile ? p.mobile.length : 0);
-    const media = isBrowser
+    const media = isPhone
+      ? `<div class="phone-stack n${Math.min(p.mobile.length, 3)}">${p.mobile.slice(0, 3).map((m, k) =>
+          phoneFrame(m.src, k ? m.caption || p.title : `${p.title} screenshot`, `phone-${k + 1}`)).join('')}</div>`
+      : isBrowser
       ? (back ? browserFrame(back.src, back.url, back.caption || p.title, 'browser-back') : '') +
         browserFrame(p.image, p.url, `${p.title} screenshot`, 'browser-main')
       : `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async" class="${p.fit === 'cover' ? 'cover' : ''}">`;
     el.innerHTML = `
-      <div class="project-media${isBrowser ? ' is-browser' : ''}" style="--tone:${esc(p.tone || '')}" data-cursor="view" tabindex="0" role="button" aria-label="Open ${esc(p.title)}">
+      <div class="project-media${isBrowser ? ' is-browser' : ''}${isPhone ? ' is-phone' : ''}" style="--tone:${esc(p.tone || '')}" data-cursor="view" tabindex="0" role="button" aria-label="Open ${esc(p.title)}">
         <span class="project-year">${esc(p.year)}</span>
-        ${isBrowser && total ? `<span class="project-count"><i class="bi bi-images"></i> ${total} screens</span>` : ''}
+        ${(isBrowser || isPhone) && total > 1 ? `<span class="project-count"><i class="bi bi-images"></i> ${total} screens</span>` : ''}
         ${media}
-        ${p.mobile && p.mobile.length ? `<button type="button" class="project-mobile" data-open-view="mobile" aria-label="See ${esc(p.title)} on mobile"><i class="bi bi-phone"></i><span>Mobile view</span><i class="bi bi-arrow-right"></i></button>` : ''}
+        ${isBrowser && p.mobile && p.mobile.length ? `<button type="button" class="project-mobile" data-open-view="mobile" aria-label="See ${esc(p.title)} on mobile"><i class="bi bi-phone"></i><span>Mobile view</span><i class="bi bi-arrow-right"></i></button>` : ''}
         <span class="curtain"></span>
       </div>
       <div class="project-body">
