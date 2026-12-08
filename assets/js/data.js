@@ -17,10 +17,11 @@ window.SITE = {
     name: "Universal Osas goody",   // keep in step with your publication's name on Substack
     substackUrl: "https://universalosasgoody.substack.com",
     fallbackEmail: "universalosasgoody@gmail.com",
-    // "Recent issues" fills itself with your newest Substack posts (new posts
-    // show up within about an hour). Set autoIssues: false to use the list below.
+    // "Recent issues" fills itself with your newest Substack posts: the newest
+    // is always no. 01. New posts show up within about 5 minutes.
+    // Set autoIssues: false to use the list below instead.
     autoIssues: true,
-    maxIssues: 3,
+    maxIssues: 5,
     // Used only if autoIssues is false, or if Substack can't be reached.
     // Example: { no: "01", date: "4 Dec 2026", title: "Post title", href: "https://universalosasgoody.substack.com/p/..." }
     issues: []

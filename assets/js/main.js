@@ -113,18 +113,22 @@
     const max = nl.maxIssues || 3;
     if (substack && nl.autoIssues !== false) {
       // Latest posts straight from Substack. Its feed can't be read from a browser
-      // directly, so it goes through rss2json (free; refreshes about once an hour).
+      // directly, so it goes through rss2json. rss2json caches each feed address for
+      // about an hour, so a 5-minute stamp on the address keeps new posts fresh.
       issuesEl.setAttribute('aria-busy', 'true');
       issuesEl.innerHTML = '<li class="issue-loading" aria-hidden="true"><span></span><span></span></li>'.repeat(3);
-      fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(substack + '/feed'))
+      const stamp = Math.floor(Date.now() / 300000); // changes every 5 minutes
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(substack + '/feed?v=' + stamp))
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((d) => {
           if (d.status !== 'ok') throw new Error(d.message);
-          const items = d.items || [];
+          // Newest first, whatever order the feed uses; the newest is no. 01
+          const time = (p) => +new Date(String(p.pubDate).replace(' ', 'T') + 'Z') || 0;
+          const items = (d.items || []).slice().sort((a, b) => time(b) - time(a));
           renderIssues(items.slice(0, max).map((p, i) => {
             const when = new Date(String(p.pubDate).replace(' ', 'T') + 'Z');
             return {
-              no: String(items.length - i).padStart(2, '0'),
+              no: String(i + 1).padStart(2, '0'),
               title: p.title.trim(),
               date: isNaN(when) ? '' : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
               href: p.link
