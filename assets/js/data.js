@@ -120,13 +120,22 @@ window.SITE = {
       year: "2026",
       category: "mobile",
       role: "Mobile app · Exam preparation",
-      summary: "Exam-prep app for students preparing for JAMB, WAEC and NECO. A short onboarding asks which exam you're writing, your course and four subjects, then shapes a personalised study plan. Students can switch exams anytime from Home.",
-      stack: ["Mobile app", "JAMB", "WAEC", "NECO", "Personalised study plans"],
-      image: "assets/images/projects/acing-exam.jpg",
+      summary: "Exam-prep app for students preparing for JAMB, WAEC and NECO. A short onboarding asks which exam you're writing and your subjects, then shapes a personalised study plan. Students learn from notes and video lessons, practise at their own pace, sit timed CBT mocks and keep up with exam news, and can switch exams anytime from Home.",
+      stack: ["Mobile app", "JAMB", "WAEC", "NECO", "CBT mock exams", "Personalised study plans"],
+      image: "assets/images/projects/acing-home.jpg",
       frame: "phone",
-      // More screens go here as they come in (same 540 × 975 phone size)
+      // Phone screens, 540 × 975. The first three show on the card.
       mobile: [
-        { src: "assets/images/projects/acing-exam.jpg", caption: "Onboarding: choose JAMB, WAEC or NECO" }
+        { src: "assets/images/projects/acing-home.jpg",          caption: "Home: switch between JAMB, WAEC and NECO" },
+        { src: "assets/images/projects/acing-lesson.jpg",        caption: "Lessons with notes, diagrams and video" },
+        { src: "assets/images/projects/acing-practice.jpg",      caption: "Practice: pick a subject and how many questions" },
+        { src: "assets/images/projects/acing-exam.jpg",          caption: "Onboarding: choose JAMB, WAEC or NECO" },
+        { src: "assets/images/projects/acing-subjects-waec.jpg", caption: "Choose your WAEC subjects" },
+        { src: "assets/images/projects/acing-subjects.jpg",      caption: "Your subjects and their topics" },
+        { src: "assets/images/projects/acing-mock.jpg",          caption: "Full two-hour JAMB CBT mock or a custom one" },
+        { src: "assets/images/projects/acing-feed.jpg",          caption: "Daily feed of exam news and tips" },
+        { src: "assets/images/projects/acing-news.jpg",          caption: "Published news for your exam" },
+        { src: "assets/images/projects/acing-profile.jpg",       caption: "Profile and study preferences" }
       ],
       tone: "#13285e",
       live: "",

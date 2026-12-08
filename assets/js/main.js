@@ -118,24 +118,34 @@
       issuesEl.setAttribute('aria-busy', 'true');
       issuesEl.innerHTML = '<li class="issue-loading" aria-hidden="true"><span></span><span></span></li>'.repeat(3);
       const stamp = Math.floor(Date.now() / 300000); // changes every 5 minutes
-      fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(substack + '/feed?v=' + stamp))
+      const feedUrl = (v) => 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(substack + '/feed?v=' + v);
+      const getFeed = (v) => fetch(feedUrl(v))
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => (d.status === 'ok' ? d : Promise.reject(d.message)));
+      const SAVED = 'og-issues'; // last list that loaded, shown if the feed is down
+      getFeed(stamp)
+        .catch(() => new Promise((res) => setTimeout(res, 1500)).then(() => getFeed(stamp + '-retry')))
         .then((d) => {
-          if (d.status !== 'ok') throw new Error(d.message);
           // Newest first, whatever order the feed uses; the newest is no. 01
           const time = (p) => +new Date(String(p.pubDate).replace(' ', 'T') + 'Z') || 0;
           const items = (d.items || []).slice().sort((a, b) => time(b) - time(a));
-          renderIssues(items.slice(0, max).map((p, i) => {
-            const when = new Date(String(p.pubDate).replace(' ', 'T') + 'Z');
+          const list = items.slice(0, max).map((p, i) => {
+            const when = new Date(time(p));
             return {
               no: String(i + 1).padStart(2, '0'),
               title: p.title.trim(),
-              date: isNaN(when) ? '' : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+              date: time(p) ? when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
               href: p.link
             };
-          }));
+          });
+          renderIssues(list);
+          try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) { /* private mode */ }
         })
-        .catch(() => renderIssues(manual.slice(0, max)))
+        .catch(() => {
+          let saved = [];
+          try { saved = JSON.parse(localStorage.getItem(SAVED) || '[]'); } catch (e) { /* ignore */ }
+          renderIssues((saved.length ? saved : manual).slice(0, max));
+        })
         .finally(() => issuesEl.removeAttribute('aria-busy'));
     } else {
       renderIssues(manual.slice(0, max));
