@@ -98,21 +98,21 @@ window.SITE = {
       category: "web",
       role: "Design & front-end · Studio website",
       summary: "Multi-page site for a software, AI and design studio. Case-study cards for product concepts (the Velocity business dashboard and the Learnwell school portal), expandable service lists, detail pages for software, AI automation and branding, and a dedicated \"For schools\" offer covering school websites, portals and mobile apps.",
-      stack: ["HTML", "CSS", "JavaScript", "Responsive UI", "Motion design", "GitHub Pages"],
+      stack: ["HTML", "CSS", "JavaScript", "Responsive UI", "Motion design", "Render"],
       image: "assets/images/projects/unitech-work.jpg",
       frame: "browser",
-      url: "universalosas.github.io/unitech.com",
+      url: "unitech-com.onrender.com",
       gallery: [
-        { src: "assets/images/projects/unitech-work.jpg",              caption: "Our work: Velocity and Learnwell concepts",   url: "universalosas.github.io/unitech.com/work.html" },
-        { src: "assets/images/projects/unitech-schools.jpg",           caption: "For schools: \"Your school. Connected.\"",     url: "universalosas.github.io/unitech.com/schools.html" },
-        { src: "assets/images/projects/unitech-home.jpg",              caption: "Home: the studio's point of view",            url: "universalosas.github.io/unitech.com" },
-        { src: "assets/images/projects/unitech-services-overview.jpg", caption: "What we do: expandable service list",         url: "universalosas.github.io/unitech.com" },
-        { src: "assets/images/projects/unitech-software.jpg",          caption: "Services: software development",              url: "universalosas.github.io/unitech.com/services.html" },
-        { src: "assets/images/projects/unitech-branding.jpg",          caption: "Services: branding and graphic design",       url: "universalosas.github.io/unitech.com/services.html" },
-        { src: "assets/images/projects/unitech-schools-offer.jpg",     caption: "School website, portal and mobile app plans", url: "universalosas.github.io/unitech.com/schools.html" }
+        { src: "assets/images/projects/unitech-work.jpg",              caption: "Our work: Velocity and Learnwell concepts",   url: "unitech-com.onrender.com/work.html" },
+        { src: "assets/images/projects/unitech-schools.jpg",           caption: "For schools: \"Your school. Connected.\"",     url: "unitech-com.onrender.com/schools.html" },
+        { src: "assets/images/projects/unitech-home.jpg",              caption: "Home: the studio's point of view",            url: "unitech-com.onrender.com" },
+        { src: "assets/images/projects/unitech-services-overview.jpg", caption: "What we do: expandable service list",         url: "unitech-com.onrender.com" },
+        { src: "assets/images/projects/unitech-software.jpg",          caption: "Services: software development",              url: "unitech-com.onrender.com/services.html" },
+        { src: "assets/images/projects/unitech-branding.jpg",          caption: "Services: branding and graphic design",       url: "unitech-com.onrender.com/services.html" },
+        { src: "assets/images/projects/unitech-schools-offer.jpg",     caption: "School website, portal and mobile app plans", url: "unitech-com.onrender.com/schools.html" }
       ],
       tone: "#2b2438",
-      live: "https://universalosas.github.io/unitech.com/",
+      live: "https://unitech-com.onrender.com/",
       code: "https://github.com/universalosas/unitech.com"
     },
     {
