@@ -168,7 +168,7 @@
     slidesEl.innerHTML = verses.map((v, i) => `
       <blockquote class="verse${i === 0 ? ' is-active' : ''}" id="verse-${i}" role="tabpanel" aria-label="${esc(v.ref)}">
         <p>${esc(v.text)}</p>
-        <cite>${esc(v.ref)} (NIV)</cite>
+        <cite>${esc(v.ref)} (${esc(v.version || 'NIV')})</cite>
       </blockquote>`).join('');
     navEl.innerHTML = verses.map((v, i) => {
       const secs = Math.max(7, Math.round(v.text.split(/\s+/).length * 0.32));

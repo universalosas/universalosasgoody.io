@@ -27,9 +27,10 @@ window.SITE = {
     issues: []
   },
 
-  /* ---------- Favourite Bible verses (NIV) ----------
+  /* ---------- Favourite Bible verses ----------
      Shown in the "Verses I live by" section; they rotate automatically.
-     Add, remove or reorder freely.                                      */
+     Add, remove or reorder freely. Verses are labelled NIV unless you
+     add a version, e.g. version: "KJV".                                 */
   verses: [
     {
       ref: "Isaiah 6:8",
@@ -42,6 +43,16 @@ window.SITE = {
     {
       ref: "Habakkuk 3:2",
       text: "LORD, I have heard of your fame; I stand in awe of your deeds, LORD. Repeat them in our day, in our time make them known; in wrath remember mercy."
+    },
+    {
+      ref: "Isaiah 41:17-18",
+      version: "KJV",
+      text: "When the poor and needy seek water, and there is none, and their tongue faileth for thirst, I the LORD will hear them, I the God of Israel will not forsake them. I will open rivers in high places, and fountains in the midst of the valleys: I will make the wilderness a pool of water, and the dry land springs of water."
+    },
+    {
+      ref: "Psalm 27:3-4",
+      version: "KJV",
+      text: "Though an host should encamp against me, my heart shall not fear: though war should rise against me, in this will I be confident. One thing have I desired of the LORD, that will I seek after; that I may dwell in the house of the LORD all the days of my life, to behold the beauty of the LORD, and to enquire in his temple."
     }
   ],
 
